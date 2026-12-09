@@ -1,0 +1,106 @@
+/* Visual do ADR 0002: terracota, creme, fontes do sistema e fotos locais. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: Arial, Helvetica, sans-serif; background: #fdf6ec; color: #4a2c1a; line-height: 1.6; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; }
+h1 { font-size: 40px; margin-bottom: 20px; }
+h2 { font-size: 32px; margin-bottom: 25px; }
+a { color: #a33e26; text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled, select:disabled, input:disabled { cursor: wait; opacity: .7; }
+button { border: 0; }
+:focus-visible { outline: 3px solid #4a2c1a; outline-offset: 4px; }
+/* O campo de data também recebe foco nas partes internas do controle nativo. */
+input:focus-within, select:focus-within, textarea:focus-within { outline: 3px solid #4a2c1a; outline-offset: 4px; }
+section { padding: 60px 20px; scroll-margin-top: 90px; }
+.container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+.cabecalho { position: sticky; top: 0; background: #fdf6ec; border-bottom: 1px solid #d9b38c; z-index: 100; }
+.cabecalho .container { display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; gap: 20px; }
+.logo { height: 50px; width: auto; max-width: 130px; object-fit: contain; }
+.menu ul { display: flex; list-style: none; gap: 25px; }
+.menu a { color: #4a2c1a; font-weight: bold; }
+.btn-menu { display: none; background: none; font-size: 26px; color: #4a2c1a; padding: 6px; }
+.inicio { padding: 80px 20px; text-align: center; }
+.inicio h1 { font-size: 48px; margin-bottom: 10px; color: #b5452b; }
+.frase-casa { font-size: 20px; margin-bottom: 30px; }
+.foto-hero { display: block; max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 12px #0002; margin: 0 auto 30px; }
+.botao { display: inline-block; background: #b5452b; color: white; padding: 12px 28px; border-radius: 8px; font-weight: bold; font-size: 18px; text-align: center; }
+.botao:hover { background: #a33e26; text-decoration: none; }
+.sobre p { font-size: 18px; max-width: 700px; }
+.cardapio { text-align: center; }
+.filtros { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
+.pilula { padding: 8px 16px; border: 1px solid #d9b38c; border-radius: 20px; background: white; color: #4a2c1a; font-size: 15px; }
+.pilula:hover { background: #f3e3d0; }
+.pilula.ativo { background: #b5452b; color: white; border-color: #b5452b; }
+.grid-cardapio { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 25px; }
+.cardapio-card { border: 1px solid #d9b38c; border-radius: 12px; padding: 15px; background: white; box-shadow: 0 2px 8px #0001; display: flex; flex-direction: column; text-align: left; }
+.cardapio-card.indisponivel { border: 2px solid #b5452b; }
+.cardapio-foto { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
+.cardapio-conteudo { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.categoria { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #a33e26; font-weight: bold; }
+.nome-prato { font-size: 18px; }
+.destaque { font-size: 12px; background: #b5452b; color: white; padding: 2px 8px; border-radius: 4px; align-self: flex-start; }
+.descricao-prato { font-size: 14px; flex: 1; }
+.preco-prato { font-size: 17px; font-weight: bold; }
+.indisponivel-label { font-size: 14px; color: #a33e26; font-weight: bold; margin-top: 8px; }
+.duplo { display: flex; gap: 40px; flex-wrap: wrap; }
+.duplo section { flex: 1; min-width: 280px; }
+.duplo .container { padding: 0 10px; }
+.reservas { text-align: center; }
+.contato-info { margin-top: 20px; overflow-wrap: anywhere; }
+.foto-ambiente { max-width: 400px; width: 100%; border-radius: 12px; box-shadow: 0 4px 12px #0002; }
+.horarios { margin-top: 20px; }
+.horarios p { margin: 8px 0; font-size: 17px; }
+.rodape { background: #4a2c1a; color: #fdf6ec; text-align: center; padding: 30px 20px; margin-top: 60px; }
+.campo { margin-bottom: 20px; }
+.campo label { display: block; margin-bottom: 6px; font-weight: bold; }
+.campo input, .campo select, .campo textarea { width: 100%; max-width: 400px; padding: 10px; border: 1px solid #b58a60; border-radius: 6px; background: white; color: #4a2c1a; font-size: 16px; }
+.campo textarea { resize: vertical; }
+.campo [aria-invalid='true'] { border: 2px solid #a33e26; }
+.erro { display: block; color: #a33e26; font-size: 14px; margin-top: 4px; overflow-wrap: anywhere; }
+.sucesso { color: #365127; font-weight: bold; margin-top: 15px; }
+.botao-grande { margin-top: 10px; }
+.aviso-dados { max-width: 400px; margin: 0 auto 25px; font-size: 15px; }
+.pagina-login { max-width: 500px; padding-top: 60px; padding-bottom: 60px; }
+.pagina-login h1 { margin-top: 25px; }
+.pagina-admin { padding-top: 35px; padding-bottom: 60px; }
+.menu-admin { display: flex; flex-wrap: wrap; align-items: center; gap: 25px; margin-bottom: 30px; }
+.menu-admin a { font-weight: bold; }
+.tabela-container { position: relative; overflow-x: auto; margin-top: 20px; }
+.tabela-reservas { width: 100%; min-width: 1000px; border-collapse: collapse; background: white; }
+.tabela-reservas caption { text-align: left; font-weight: bold; margin-bottom: 10px; }
+.tabela-reservas th, .tabela-reservas td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #d9b38c; max-width: 300px; overflow-wrap: anywhere; }
+.tabela-reservas th { background: #f3e3d0; font-size: 14px; }
+.tabela-reservas select { padding: 8px; border: 1px solid #b58a60; border-radius: 4px; background: white; color: #4a2c1a; }
+.tabela-reservas th:first-child, .tabela-reservas td:first-child { min-width: 180px; }
+.tabela-reservas th:nth-child(2), .tabela-reservas td:nth-child(2) { min-width: 140px; }
+.tabela-reservas th:nth-child(6), .tabela-reservas td:nth-child(6) { min-width: 180px; }
+.ajuda-tabela { font-size: 14px; margin-top: 15px; }
+.controle-disponibilidade { display: flex; align-items: flex-start; gap: 10px; margin-top: 15px; font-weight: bold; }
+.controle-disponibilidade input { width: 20px; height: 20px; flex-shrink: 0; margin-top: 3px; accent-color: #b5452b; }
+.somente-leitor, .pular-conteudo { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular-conteudo:focus { position: fixed; top: 5px; left: 5px; width: auto; height: auto; margin: 0; padding: 10px; clip-path: none; background: white; z-index: 200; }
+@media (max-width: 1000px) { .menu ul { gap: 12px; font-size: 14px; } }
+@media (max-width: 768px) {
+    .inicio h1 { font-size: 36px; }
+    .menu ul { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: #fdf6ec; border-bottom: 1px solid #d9b38c; gap: 0; font-size: 16px; }
+    .menu ul.active { display: flex; }
+    .menu li { padding: 12px 20px; border-bottom: 1px solid #d9b38c; }
+    .btn-menu { display: block; }
+    .duplo { flex-direction: column; gap: 0; }
+    .duplo .container { padding: 0; }
+    .contato { text-align: center; }
+    .foto-ambiente { max-width: 300px; }
+}
+@media (max-width: 375px) {
+    .inicio { padding: 45px 0; }
+    .inicio h1 { font-size: 30px; }
+    h2 { font-size: 26px; }
+    section { padding: 40px 15px; }
+    .cardapio .container { padding: 0; }
+    .frase-casa { font-size: 17px; }
+    .botao { font-size: 16px; padding: 10px 24px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
