@@ -3,7 +3,7 @@
 > Site de cardápio e reservas, com área do dono, construído do zero com um agente de IA e guiado por especificações.
 
 ## No ar
-- Site: (endereço da Vercel)
+- Site: https://perto-e-pronto.vercel.app
 - Área do dono: /admin (acesso restrito)
 
 ## O que o sistema faz
@@ -32,4 +32,4 @@ Next.js · Supabase (PostgreSQL) · Vercel · GitHub
 - O login do painel é didático. Num sistema real, use um serviço de autenticação pronto (como o Supabase Auth).
 
 ## Autoria
-Seu nome — com um agente de IA, revisado e aprovado por mim.
+João — com um agente de IA, revisado e aprovado por mim.
